@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="yjj.trade.yjjtradeos.mapper.ReviewMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="yjj.trade.yjjtradeos.entity.Review">
+        <id column="id" property="id"/>
+        <result column="order_id" property="orderId"/>
+        <result column="book_id" property="bookId"/>
+        <result column="reviewer_id" property="reviewerId"/>
+        <result column="reviewer_nickname" property="reviewerNickname"/>
+        <result column="reviewed_id" property="reviewedId"/>
+        <result column="reviewed_nickname" property="reviewedNickname"/>
+        <result column="rating" property="rating"/>
+        <result column="content" property="content"/>
+        <result column="images" property="images"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 基础列 -->
+    <sql id="Base_Column_List">
+        id, order_id, book_id, reviewer_id, reviewer_nickname, reviewed_id, reviewed_nickname, rating, content, images, create_time, update_time
+    </sql>
+
+    <!-- 获取书籍的评价列表 -->
+    <select id="getReviewsByBookId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM review
+        WHERE book_id = #{bookId}
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <!-- 获取卖家的评价列表 -->
+    <select id="getReviewsBySellerId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM review
+        WHERE reviewed_id = #{sellerId}
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <!-- 根据订单ID查询评价 -->
+    <select id="selectByOrderId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM review
+        WHERE order_id = #{orderId}
+    </select>
+
+    <!-- 检查订单是否已评价 -->
+    <select id="checkIsReviewed" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM review
+        WHERE order_id = #{orderId}
+    </select>
+
+    <!-- 统计书籍评价数量 -->
+    <select id="countReviewsByBookId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM review
+        WHERE book_id = #{bookId}
+    </select>
+
+    <!-- 获取书籍平均评分 -->
+    <select id="getAverageRatingByBookId" resultType="java.lang.Double">
+        SELECT AVG(rating)
+        FROM review
+        WHERE book_id = #{bookId}
+    </select>
+
+</mapper>

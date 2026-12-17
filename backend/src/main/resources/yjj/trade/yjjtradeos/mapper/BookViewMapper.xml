@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="yjj.trade.yjjtradeos.mapper.BookViewMapper">
+
+    <!-- 如果浏览记录存在则更新次数和最后浏览时间，否则插入新记录 -->
+    <insert id="incrementViewCount">
+        INSERT INTO book_view (user_id, book_id, view_count, last_view_time, create_time, update_time)
+        VALUES (#{userId}, #{bookId}, 1, NOW(), NOW(), NOW())
+        ON DUPLICATE KEY UPDATE
+            view_count = view_count + 1,
+            last_view_time = NOW(),
+            update_time = NOW()
+    </insert>
+
+</mapper>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="yjj.trade.yjjtradeos.mapper.FavoriteMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="yjj.trade.yjjtradeos.entity.Favorite">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="book_id" property="bookId"/>
+        <result column="book_name" property="bookName"/>
+        <result column="book_cover" property="bookCover"/>
+        <result column="seller_id" property="sellerId"/>
+        <result column="seller_nickname" property="sellerNickname"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 基础列 -->
+    <sql id="Base_Column_List">
+        id, user_id, book_id, book_name, book_cover, seller_id, seller_nickname, create_time, update_time
+    </sql>
+
+    <!-- 获取用户的收藏列表（关联查询书籍和用户信息） -->
+    <select id="getFavoritesByUserId" resultMap="BaseResultMap">
+        SELECT
+            f.id,
+            f.user_id,
+            f.book_id,
+            f.create_time,
+            b.title AS book_name,
+            b.cover_image AS book_cover,
+            b.seller_id AS seller_id,
+            u.nickname AS seller_nickname
+        FROM favorite f
+                 LEFT JOIN book b ON f.book_id = b.id
+                 LEFT JOIN `user` u ON b.seller_id = u.id
+        WHERE f.user_id = #{userId}
+        ORDER BY f.create_time DESC
+            LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <!-- 根据用户ID和书籍ID查询 -->
+    <select id="selectByUserIdAndBookId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM favorite
+        WHERE user_id = #{userId}
+        AND book_id = #{bookId}
+    </select>
+
+    <!-- 检查是否已收藏 -->
+    <select id="checkIsFavorited" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM favorite
+        WHERE user_id = #{userId}
+          AND book_id = #{bookId}
+    </select>
+
+    <!-- 取消收藏 -->
+    <delete id="deleteByUserIdAndBookId">
+        DELETE FROM favorite
+        WHERE user_id = #{userId}
+          AND book_id = #{bookId}
+    </delete>
+
+    <!-- 统计用户收藏数量 -->
+    <select id="countFavoritesByUserId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM favorite
+        WHERE user_id = #{userId}
+    </select>
+
+</mapper>

@@ -1,0 +1,133 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: yjjtradeOS
+
+  # MVC 路径匹配策略（解决 Swagger 兼容性问题）
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+  # 数据库连接。请通过环境变量提供账号密码，不要把真实凭据写入仓库。
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/yjjtradeos?useUnicode=true&characterEncoding=utf8&serverTimezone=GMT%2B8}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    hikari:
+      pool-name: YJJTrade-HikariPool
+      minimum-idle: 10
+      maximum-pool-size: 20
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      idle-timeout: 600000
+      connection-test-query: SELECT 1
+
+  # Redis 配置（用于 Token 缓存）
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    database: ${REDIS_DATABASE:0}
+    timeout: 10000
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 2
+        max-wait: -1ms
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+  # Jackson 配置
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+    serialization:
+      write-dates-as-timestamps: false
+
+  # 邮件配置。未配置时可正常启动，但验证码邮件发送会失败。
+  mail:
+    host: ${MAIL_HOST:smtp.163.com}
+    port: ${MAIL_PORT:465}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    protocol: smtps
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          ssl:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+# MyBatis Plus 配置
+mybatis-plus:
+  mapper-locations: classpath*:yjj/trade/yjjtradeos/mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 文件上传路径。默认相对于启动目录，可通过 UPLOAD_PATH 覆盖。
+upload:
+  path: ${UPLOAD_PATH:./uploads}
+
+# Swagger 配置
+springfox:
+  documentation:
+    swagger-ui:
+      enabled: true
+    enabled: true
+
+# 日志配置
+logging:
+  level:
+    yjj.trade.yjjtradeos.mapper: debug
+    yjj.trade.yjjtradeos: info
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# 聚合数据 API 配置（可选）
+juhe:
+  book:
+    api-key: ${JUHE_API_KEY:}
+    base-url: http://apis.juhe.cn/book
+
+# 高德地图配置（可选）
+amap:
+  web-api-key: ${AMAP_WEB_API_KEY:}
+  js-api-key: ${AMAP_JS_API_KEY:}
+  base-url: https://restapi.amap.com
+
+# 支付宝沙箱/正式环境配置（可选）
+alipay:
+  app-id: ${ALIPAY_APP_ID:}
+  alipay-public-key: ${ALIPAY_PUBLIC_KEY:}
+  app-private-key: ${ALIPAY_PRIVATE_KEY:}
+  gateway-url: ${ALIPAY_GATEWAY_URL:https://openapi-sandbox.dl.alipaydev.com/gateway.do}
+  notify-url: ${ALIPAY_NOTIFY_URL:}
+  return-url: ${ALIPAY_RETURN_URL:}
+  sign-type: RSA2
+  sandbox: ${ALIPAY_SANDBOX:true}
+  profit-sharing-receiver-pid: ${ALIPAY_PROFIT_SHARING_RECEIVER_PID:}

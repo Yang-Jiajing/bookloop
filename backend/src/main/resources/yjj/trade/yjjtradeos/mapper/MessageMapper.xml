@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="yjj.trade.yjjtradeos.mapper.MessageMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="yjj.trade.yjjtradeos.entity.Message">
+        <id column="id" property="id"/>
+        <result column="sender_id" property="senderId"/>
+        <result column="sender_nickname" property="senderNickname"/>
+        <result column="receiver_id" property="receiverId"/>
+        <result column="receiver_nickname" property="receiverNickname"/>
+        <result column="type" property="type"/>
+        <result column="title" property="title"/>
+        <result column="content" property="content"/>
+        <result column="related_id" property="relatedId"/>
+        <result column="is_read" property="isRead"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 基础列 -->
+    <sql id="Base_Column_List">
+        id, sender_id, sender_nickname, receiver_id, receiver_nickname, type, title, content, related_id, is_read, create_time, update_time
+    </sql>
+
+    <!-- 获取用户收到的消息列表 -->
+    <select id="getMessagesByReceiverId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM message
+        WHERE receiver_id = #{userId}
+        <if test="type != null">
+            AND type = #{type}
+        </if>
+        <if test="isRead != null">
+            AND is_read = #{isRead}
+        </if>
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <!-- 获取用户发送的消息列表 -->
+    <select id="getMessagesBySenderId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM message
+        WHERE sender_id = #{userId}
+        <if test="type != null">
+            AND type = #{type}
+        </if>
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <!-- 获取对话消息列表（发送者和接收者之间的消息） -->
+    <select id="getConversation" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM message
+        WHERE (sender_id = #{userId1} AND receiver_id = #{userId2})
+           OR (sender_id = #{userId2} AND receiver_id = #{userId1})
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <!-- 标记消息为已读 -->
+    <update id="markAsRead">
+        UPDATE message
+        SET is_read = 1,
+            update_time = NOW()
+        WHERE id = #{messageId}
+    </update>
+
+    <!-- 标记用户的所有消息为已读 -->
+    <update id="markAllAsReadByUserId">
+        UPDATE message
+        SET is_read = 1,
+            update_time = NOW()
+        WHERE receiver_id = #{userId}
+        AND is_read = 0
+    </update>
+
+    <!-- 统计未读消息数量 -->
+    <select id="countUnreadMessages" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM message
+        WHERE receiver_id = #{userId}
+        AND is_read = 0
+    </select>
+
+    <!-- 删除消息 -->
+    <delete id="deleteMessage">
+        DELETE FROM message
+        WHERE id = #{messageId}
+    </delete>
+
+</mapper>

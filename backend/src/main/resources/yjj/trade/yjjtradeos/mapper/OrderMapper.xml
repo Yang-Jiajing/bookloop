@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="yjj.trade.yjjtradeos.mapper.OrderMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="yjj.trade.yjjtradeos.entity.Order">
+        <id column="id" property="id"/>
+        <result column="order_no" property="orderNo"/>
+        <result column="buyer_id" property="buyerId"/>
+        <result column="buyer_nickname" property="buyerNickname"/>
+        <result column="seller_id" property="sellerId"/>
+        <result column="seller_nickname" property="sellerNickname"/>
+        <result column="book_id" property="bookId"/>
+        <result column="book_name" property="bookName"/>
+        <result column="book_cover" property="bookCover"/>
+        <result column="quantity" property="quantity"/>
+        <result column="unit_price" property="unitPrice"/>
+        <result column="total_price" property="totalPrice"/>
+        <result column="status" property="status"/>
+        <result column="trade_method" property="tradeMethod"/>
+        <result column="receiver_name" property="receiverName"/>
+        <result column="receiver_phone" property="receiverPhone"/>
+        <result column="receiver_address" property="receiverAddress"/>
+        <result column="pay_time" property="payTime"/>
+        <result column="ship_time" property="shipTime"/>
+        <result column="receive_time" property="receiveTime"/>
+        <result column="finish_time" property="finishTime"/>
+        <result column="cancel_time" property="cancelTime"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 基础列 -->
+    <sql id="Base_Column_List">
+        id, order_no, buyer_id, buyer_nickname, seller_id, seller_nickname, book_id, book_name, book_cover,
+        quantity, unit_price, total_price, status, trade_method, receiver_name, receiver_phone, receiver_address,
+        pay_time, ship_time, receive_time, finish_time, cancel_time, remark, create_time, update_time
+    </sql>
+
+    <!-- 获取买家的订单列表 -->
+    <select id="getOrdersByBuyerId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `order`
+        WHERE buyer_id = #{buyerId}
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <!-- 获取卖家的订单列表 -->
+    <select id="getOrdersBySellerId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `order`
+        WHERE seller_id = #{sellerId}
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <!-- 根据订单号查询 -->
+    <select id="selectByOrderNo" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `order`
+        WHERE order_no = #{orderNo}
+    </select>
+
+    <!-- 统计买家订单数量 -->
+    <select id="countOrdersByBuyerId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM `order`
+        WHERE buyer_id = #{buyerId}
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+    </select>
+
+    <!-- 统计卖家订单数量 -->
+    <select id="countOrdersBySellerId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM `order`
+        WHERE seller_id = #{sellerId}
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+    </select>
+
+</mapper>

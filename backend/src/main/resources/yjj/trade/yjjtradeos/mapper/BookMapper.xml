@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="yjj.trade.yjjtradeos.mapper.BookMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="yjj.trade.yjjtradeos.entity.Book">
+        <id column="id" property="id"/>
+        <result column="book_name" property="bookName"/>
+        <result column="author" property="author"/>
+        <result column="isbn" property="isbn"/>
+        <result column="publisher" property="publisher"/>
+        <result column="publish_date" property="publishDate"/>
+        <result column="category" property="category"/>
+        <result column="condition" property="condition"/>
+        <result column="price" property="price"/>
+        <result column="original_price" property="originalPrice"/>
+        <result column="cover_image" property="coverImage"/>
+        <result column="detail_images" property="detailImages"/>
+        <result column="description" property="description"/>
+        <result column="seller_id" property="sellerId"/>
+        <result column="seller_nickname" property="sellerNickname"/>
+        <result column="seller_phone" property="sellerPhone"/>
+        <result column="stock" property="stock"/>
+        <result column="sales" property="sales"/>
+        <result column="status" property="status"/>
+        <result column="trade_method" property="tradeMethod"/>
+        <result column="view_count" property="viewCount"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 基础列 -->
+    <sql id="Base_Column_List">
+        id, book_name, author, isbn, publisher, publish_date, category, condition, price, original_price,
+        cover_image, detail_images, description, seller_id, seller_nickname, seller_phone, stock, sales,
+        status, trade_method, view_count, create_time, update_time
+    </sql>
+
+    <!-- 搜索书籍（关键词搜索） -->
+    <select id="searchBooks" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM book
+        WHERE status = 1
+        <if test="keyword != null and keyword != ''">
+            AND (book_name LIKE CONCAT('%', #{keyword}, '%')
+            OR author LIKE CONCAT('%', #{keyword}, '%')
+            OR isbn LIKE CONCAT('%', #{keyword}, '%'))
+        </if>
+        <if test="category != null">
+            AND category = #{category}
+        </if>
+        <if test="condition != null">
+            AND condition = #{condition}
+        </if>
+        <if test="minPrice != null">
+            AND price &gt;= #{minPrice}
+        </if>
+        <if test="maxPrice != null">
+            AND price &lt;= #{maxPrice}
+        </if>
+        ORDER BY view_count DESC, create_time DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <!-- 获取热门书籍（按浏览量排序） -->
+    <select id="getHotBooks" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM book
+        WHERE status = 1
+        ORDER BY view_count DESC, sales DESC
+        LIMIT #{limit}
+    </select>
+
+    <!-- 获取卖家的书籍列表 -->
+    <select id="getBooksBySellerId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM book
+        WHERE seller_id = #{sellerId}
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <!-- 增加浏览量 -->
+    <update id="increaseViewCount">
+        UPDATE book
+        SET view_count = view_count + 1
+        WHERE id = #{bookId}
+    </update>
+
+    <!-- 更新销量 -->
+    <update id="increaseSales">
+        UPDATE book
+        SET sales = sales + #{quantity}
+        WHERE id = #{bookId}
+    </update>
+
+</mapper>
