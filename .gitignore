@@ -1,0 +1,70 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-ssr/
+build/
+out/
+target/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+# 本地环境与个人配置
+.env
+.env.*
+!.env.example
+*.local
+application-local.yml
+application-local.yaml
+src/main/resources/application-local.yml
+src/main/resources/application-local.yaml
+
+# 上传内容与本地数据
+uploads/
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+*.backup
+
+# 编辑器与系统文件
+.idea/
+.vscode/
+!/.vscode/extensions.json
+*.iml
+*.ipr
+*.iws
+.settings/
+.project
+.classpath
+.factorypath
+.DS_Store
+Thumbs.db
+
+# 日志与临时文件
+*.log
+logs/
+tmp/
+.tmp/
+
+# Java 构建与日志
+*.class
+*.jar
+*.war
+HELP.md
+
+# 密钥与证书（.env.example 等示例文件除外）
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.ppk
+*.kdbx
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
