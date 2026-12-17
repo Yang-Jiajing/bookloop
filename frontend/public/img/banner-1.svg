@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" role="img" aria-label="抽象的书本堆叠插画">
+  <defs>
+    <linearGradient id="b1bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2545"/>
+      <stop offset="0.55" stop-color="#1d4e89"/>
+      <stop offset="1" stop-color="#a36a3a"/>
+    </linearGradient>
+    <linearGradient id="b1cover" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9b872"/>
+      <stop offset="1" stop-color="#c98b4a"/>
+    </linearGradient>
+    <linearGradient id="b1cover2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9bd6d0"/>
+      <stop offset="1" stop-color="#4fa6a0"/>
+    </linearGradient>
+    <linearGradient id="b1cover3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d9a7c7"/>
+      <stop offset="1" stop-color="#9d6b91"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="600" fill="url(#b1bg)"/>
+  <circle cx="1360" cy="70" r="260" fill="#ffffff" opacity="0.06"/>
+  <circle cx="1120" cy="540" r="320" fill="#ffffff" opacity="0.05"/>
+  <g opacity="0.25" fill="none" stroke="#ffffff" stroke-width="2">
+    <circle cx="1240" cy="150" r="190"/>
+    <circle cx="1240" cy="150" r="270"/>
+    <path d="M80 520c180-110 360-110 540 0"/>
+  </g>
+  <g transform="translate(1010 105) rotate(-6 260 200)">
+    <rect x="0" y="362" width="540" height="82" rx="14" fill="#10233c" opacity="0.4"/>
+    <rect x="20" y="340" width="520" height="82" rx="12" fill="url(#b1cover)"/>
+    <rect x="50" y="357" width="330" height="8" rx="4" fill="#fff4dd" opacity="0.65"/>
+    <rect x="50" y="377" width="250" height="8" rx="4" fill="#fff4dd" opacity="0.4"/>
+    <rect x="50" y="397" width="355" height="8" rx="4" fill="#fff4dd" opacity="0.3"/>
+    <rect x="0" y="258" width="520" height="82" rx="12" fill="url(#b1cover2)"/>
+    <rect x="38" y="278" width="315" height="8" rx="4" fill="#f4fffd" opacity="0.7"/>
+    <rect x="38" y="298" width="240" height="8" rx="4" fill="#f4fffd" opacity="0.4"/>
+    <rect x="38" y="318" width="370" height="8" rx="4" fill="#f4fffd" opacity="0.3"/>
+    <rect x="60" y="174" width="470" height="82" rx="12" fill="url(#b1cover3)"/>
+    <rect x="96" y="195" width="250" height="8" rx="4" fill="#fff5ff" opacity="0.68"/>
+    <rect x="96" y="215" width="330" height="8" rx="4" fill="#fff5ff" opacity="0.38"/>
+    <rect x="96" y="235" width="200" height="8" rx="4" fill="#fff5ff" opacity="0.28"/>
+    <path d="M240 108c0-35 25-62 62-62s62 27 62 62v52H240z" fill="#f3e7d2"/>
+    <path d="M302 46v114" stroke="#c98b4a" stroke-width="6"/>
+    <path d="M260 92c20-12 38-12 56 0M290 92c20-12 38-12 56 0" fill="none" stroke="#c98b4a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g fill="#ffffff" opacity="0.18">
+    <path d="M930 80c35-20 70-20 105 0l-10 34c-28-14-56-14-84 0z"/>
+    <path d="M90 120c28-16 56-16 84 0l-8 26c-22-10-44-10-66 0z"/>
+    <circle cx="1460" cy="470" r="7"/>
+    <circle cx="1510" cy="430" r="4"/>
+    <circle cx="990" cy="490" r="5"/>
+  </g>
+</svg>

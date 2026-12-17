@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" role="img" aria-label="抽象的校园建筑与地图标记插画">
+  <defs>
+    <linearGradient id="b3bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f3d2e"/>
+      <stop offset="0.55" stop-color="#0c6b5e"/>
+      <stop offset="1" stop-color="#1f4f78"/>
+    </linearGradient>
+    <linearGradient id="b3building" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9e7df"/>
+      <stop offset="1" stop-color="#91b7aa"/>
+    </linearGradient>
+    <linearGradient id="b3pin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2b35f"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="600" fill="url(#b3bg)"/>
+  <circle cx="1330" cy="80" r="280" fill="#ffffff" opacity="0.06"/>
+  <circle cx="1130" cy="560" r="330" fill="#ffffff" opacity="0.05"/>
+  <g opacity="0.2" fill="none" stroke="#ffffff" stroke-width="2">
+    <path d="M0 420c200-70 380-70 580 0s380 70 580 0 260-40 440 0"/>
+    <path d="M0 470c200-70 380-70 580 0s380 70 580 0 260-40 440 0"/>
+  </g>
+  <g transform="translate(880 190)">
+    <rect x="140" y="120" width="300" height="300" rx="8" fill="url(#b3building)"/>
+    <rect x="140" y="120" width="300" height="38" rx="8" fill="#f0f6f3"/>
+    <rect x="470" y="220" width="210" height="200" rx="8" fill="url(#b3building)" opacity="0.9"/>
+    <rect x="470" y="220" width="210" height="30" rx="8" fill="#f0f6f3"/>
+    <g fill="#2f6b5e" opacity="0.7">
+      <rect x="180" y="190" width="42" height="52" rx="4"/>
+      <rect x="248" y="190" width="42" height="52" rx="4"/>
+      <rect x="316" y="190" width="42" height="52" rx="4"/>
+      <rect x="384" y="190" width="20" height="52" rx="4"/>
+      <rect x="180" y="274" width="42" height="52" rx="4"/>
+      <rect x="248" y="274" width="42" height="52" rx="4"/>
+      <rect x="316" y="274" width="42" height="52" rx="4"/>
+      <rect x="180" y="358" width="42" height="62" rx="4"/>
+      <rect x="316" y="358" width="42" height="62" rx="4"/>
+      <rect x="510" y="270" width="50" height="34" rx="4"/>
+      <rect x="590" y="270" width="50" height="34" rx="4"/>
+      <rect x="510" y="330" width="50" height="34" rx="4"/>
+      <rect x="590" y="330" width="50" height="34" rx="4"/>
+    </g>
+    <path d="M260 420h60v-32c0-16 13-29 29-29h2c16 0 29 13 29 29v32h60v74H260z" fill="#234e45"/>
+    <g transform="translate(205 -80)">
+      <path d="M85 0c-55 0-99 44-99 99 0 72 99 175 99 175s99-103 99-175C184 44 140 0 85 0z" fill="url(#b3pin)"/>
+      <circle cx="85" cy="98" r="38" fill="#fff7e8"/>
+      <path d="M64 98h42M85 77v42" stroke="#b45309" stroke-width="10" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g fill="#ffffff" opacity="0.16">
+    <circle cx="120" cy="100" r="8"/>
+    <circle cx="230" cy="160" r="5"/>
+    <circle cx="1490" cy="260" r="10"/>
+    <path d="M60 150c50-28 100-28 150 0l-12 38c-42-20-84-20-126 0z"/>
+  </g>
+</svg>

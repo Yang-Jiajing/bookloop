@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" role="img" aria-label="抽象打开的书籍与价格标签插画">
+  <defs>
+    <linearGradient id="b2bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123f47"/>
+      <stop offset="0.5" stop-color="#17707a"/>
+      <stop offset="1" stop-color="#c27b37"/>
+    </linearGradient>
+    <linearGradient id="b2page" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f8f0de"/>
+      <stop offset="0.5" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#eadcc0"/>
+    </linearGradient>
+    <linearGradient id="b2band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0e7490"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="600" fill="url(#b2bg)"/>
+  <circle cx="1250" cy="110" r="300" fill="#ffffff" opacity="0.06"/>
+  <path d="M0 500c240-80 470-80 700 0s460 80 900 0v100H0z" fill="#ffffff" opacity="0.05"/>
+  <g opacity="0.18" fill="none" stroke="#ffffff" stroke-width="2">
+    <path d="M1030 70 1420 420"/>
+    <path d="M960 150 1350 500"/>
+    <circle cx="1470" cy="510" r="150"/>
+  </g>
+  <g transform="translate(860 140) rotate(-4 300 220)">
+    <rect x="24" y="10" width="580" height="420" rx="18" fill="#0b2730" opacity="0.35"/>
+    <path d="M0 60c120-60 230-60 310 6v360c-92-52-200-52-310 0z" fill="url(#b2page)"/>
+    <path d="M310 66c90-66 200-66 310-6v360c-110-52-218-52-310 0z" fill="url(#b2page)"/>
+    <path d="M310 66v360" stroke="#b7a789" stroke-width="7"/>
+    <path d="M45 126c80-34 160-34 230 4M45 178c80-34 160-34 230 4M45 230c80-34 160-34 230 4M45 282c60-26 120-30 180-16" fill="none" stroke="#2f4a4c" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+    <path d="M355 130c70-38 150-38 230-4M355 182c70-38 150-38 230-4M355 234c70-38 150-38 230-4M355 286c60-26 120-40 180-32" fill="none" stroke="#2f4a4c" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+    <path d="M0 60c120-60 230-60 310 6v360c-92-52-200-52-310 0zM310 66c90-66 200-66 310-6v360c-110-52-218-52-310 0z" fill="none" stroke="#c7b18b" stroke-width="8"/>
+    <g transform="translate(520 240) rotate(12)">
+      <path d="M0 0h170v100c0 30-18 48-48 48H0z" fill="url(#b2band)"/>
+      <circle cx="24" cy="28" r="10" fill="#ffffff" opacity="0.85"/>
+      <path d="M28 22c18-10 40-10 58 0" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+    </g>
+  </g>
+  <g fill="#ffffff" opacity="0.15">
+    <rect x="1120" y="120" width="230" height="16" rx="8"/>
+    <rect x="1120" y="152" width="150" height="16" rx="8"/>
+    <circle cx="1460" cy="110" r="12"/>
+    <circle cx="1500" cy="160" r="6"/>
+    <circle cx="1040" cy="520" r="8"/>
+  </g>
+</svg>
